@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205153-0C12-QubitDepolarizingContractionGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be qubits, and let $\\mathcal D_{1/2}$ be the channel that sends each density matrix $\\tau$ on $A$ to $\\tfrac12\\tau+\\tfrac12(I_2/2)$ on $B$, where $I_2$ is the qubit identity. For an auxiliary system $X$, write $\\omega'_{XB}=(\\mathrm{id}_X\\otimes\\mathcal D_{1/2})(\\omega_{XA})$. Subscripts on states denote reduced states.\n\nUsing Umegaki relative entropy $D$, define the complete relative entropy contraction coefficient by\n$$\n\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})=\n\\sup_{\\substack{R,\\,\\rho_{RA},\\,\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\;0<D(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{D(\\rho'_{RB}\\Vert\\sigma'_{RB})}{D(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\nFor quantum mutual information $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$, define\n$$\n\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})=\n\\sup_{\\substack{C,\\,\\rho_{CA}\\\\0<I(C:A)_\\rho<\\infty}}\n\\frac{I(C:B)_{\\rho'}}{I(C:A)_\\rho}.\n$$\n\nIs $\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})<\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})$?",
+          "title": "Complete versus mutual information contraction for qubit depolarization at noise one half",
+          "value": "The question asks whether optimizing over two joint states with the same auxiliary marginal can give a strictly larger contraction coefficient than optimizing mutual information over a single joint state for this channel."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 都是量子比特系统。信道 $\\mathcal D_{1/2}$ 将 $A$ 上的每个密度矩阵 $\\tau$ 映为 $B$ 上的 $\\tfrac12\\tau+\\tfrac12(I_2/2)$，其中 $I_2$ 是量子比特上的恒等矩阵。对辅助系统 $X$，记 $\\omega'_{XB}=(\\mathrm{id}_X\\otimes\\mathcal D_{1/2})(\\omega_{XA})$。态的下标表示相应的约化态。\n\n用乌梅垣相对熵 $D$ 定义完全相对熵收缩系数\n$$\n\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})=\n\\sup_{\\substack{R,\\,\\rho_{RA},\\,\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\;0<D(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{D(\\rho'_{RB}\\Vert\\sigma'_{RB})}{D(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\n对量子互信息 $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$，定义\n$$\n\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})=\n\\sup_{\\substack{C,\\,\\rho_{CA}\\\\0<I(C:A)_\\rho<\\infty}}\n\\frac{I(C:B)_{\\rho'}}{I(C:A)_\\rho}.\n$$\n\n是否有 $\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})<\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})$？",
+          "title": "退极化概率为二分之一时量子比特信道的完全收缩与互信息收缩",
+          "value": "本题问，对这个信道，在辅助边缘态相同的两个联合态上取优化，是否能得到严格大于对单个联合态的互信息取优化所得的收缩系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Ian George",
+          "Theshani Nuradha",
+          "Mark M. Wilde"
+        ],
+        "locator": "Section Three, subsection Three, printed page twenty, the conjecture following Equation Three dot Sixty-Five and the right-hand comparison of Equation Three dot Sixty-Six.",
+        "path": "README.md",
+        "prior_credit": "Hirche, George, Nuradha, and Wilde prove the general weak inequality in Lemma Four and conjecture strictness for the qubit depolarizing example. Section Three, subsection Three reports numerical lower bounds for the two coefficients at noise one half.",
+        "revision": "fe09d12e97770158b7262cc724657dc2b0fdec82",
+        "sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9"
+      },
+      "state": "preparing",
+      "target_digest": "1ae492986a11a1a94e6d37686529bcc09b5e827f3f765c64d96fc54080e65d60"
+    }
+  }
 }
