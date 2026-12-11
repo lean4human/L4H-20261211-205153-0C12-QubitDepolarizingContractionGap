@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The channel accepts singular densities as well as full-rank densities and leaves the maximally mixed qubit invariant.",
+      "clause": "qubit-channel",
+      "conclusion": "The code keeps the original joint state with weight one half and supplies the replacement state with the other half.",
+      "definitions": "The first half-weighted summand keeps the state. The second half-weighted summand replaces the qubit by half the two-dimensional identity.",
+      "dependencies": "The second summand uses the matrix tensor product with the auxiliary marginal, as required for local application.",
+      "hypotheses": "The state entering the channel is a joint density matrix whenever it is used in an admissible ratio.",
+      "nonvacuity": "The maximally mixed qubit is a density matrix, so the replacement branch is defined even for singular input.",
+      "quantifiers": "A and B are both two-dimensional, and the channel is fixed at probability one half for every state in either ratio.",
+      "scope_and_credit": "The depolarizing convention comes from Equation Three dot Sixty-Three and one half is fixed in the two following examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional auxiliary gives the ordinary qubit channel because the auxiliary marginal of a density is the scalar one.",
+      "clause": "local-amplification",
+      "conclusion": "The Lean output is the joint state on the original auxiliary and the output qubit, with the original auxiliary marginal.",
+      "definitions": "Summing equal qubit indices forms the auxiliary partial trace. Summing equal auxiliary indices forms the qubit partial trace. The product is entrywise in the paired indices.",
+      "dependencies": "The partial traces and tensor product implement the usual extension of a replacement channel by an identity map.",
+      "hypotheses": "The auxiliary system is preserved by the identity factor, with A and B represented by the same two-element index type.",
+      "nonvacuity": "The construction gives an output for every joint density and maps product inputs to product outputs.",
+      "quantifiers": "The channel acts locally on the qubit for each finite auxiliary and for each input state in the optimizations.",
+      "scope_and_credit": "Equation Three dot One specifies the amplified action used in the definitions and in the authors’ qubit example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one is included, and a zero-dimensional space cannot carry a trace-one state.",
+      "clause": "finite-quantum-densities",
+      "conclusion": "The target covers every finite quantum auxiliary up to relabeling by a finite index type, including entangled states.",
+      "definitions": "The product index is a finite auxiliary times the qubit. A density is a positive semidefinite matrix of trace one.",
+      "dependencies": "The complex matrix model allows arbitrary quantum auxiliary states and finite changes of basis preserve the entropy ratios.",
+      "hypotheses": "Each density predicate applies to the joint matrix of its own auxiliary dimension, and the two complete inputs share that dimension.",
+      "nonvacuity": "Each positive auxiliary dimension admits densities, such as the normalized identity on the joint system.",
+      "quantifiers": "The two ratio sets bind their own natural parameter, with every positive finite dimension available independently.",
+      "scope_and_credit": "Definition Two and Definition Six optimize over quantum references without a finite upper bound on their dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Kernel eigenvalues have zero weight in the supported trace. A channel preserves support containment and hence output entropy is finite for an admissible pair.",
+      "clause": "umegaki-entropy",
+      "conclusion": "The target represents the trace-log branch by matrix functional calculus and excludes infinite input denominators through the support premise.",
+      "definitions": "Support inclusion for positive matrices is reverse nullspace inclusion. The finite entropy is the real trace of the first matrix times the matrix logarithm difference.",
+      "dependencies": "The support argument uses finite-dimensional positivity. Domination of the first density by a finite multiple of the second is preserved by the positive amplified channel.",
+      "hypotheses": "The complete ratio uses the finite branch only. Positive semidefinite trace-one states give the paper’s domain for the trace expression.",
+      "nonvacuity": "A Bell projector and the maximally mixed joint density have nested supports and a strictly positive finite entropy.",
+      "quantifiers": "Each entropy evaluation uses two matrices on a common finite index set, with the support test quantified over all vectors.",
+      "scope_and_credit": "Equation Three dot Two defines both branches. Remark Two limits the ratios to strictly positive finite denominators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical inputs have zero input entropy and are excluded. An orthogonal-support pair with infinite input entropy is also excluded.",
+      "clause": "complete-coefficient",
+      "conclusion": "The complete coefficient supremum uses all and only the admissible two-state output over input ratios.",
+      "definitions": "The ratio is Umegaki relative entropy after one-sided depolarization divided by the corresponding input relative entropy.",
+      "dependencies": "Support containment propagates to the output. Data processing bounds the finite output entropy by the positive input entropy.",
+      "hypotheses": "Both states are densities with equal auxiliary marginals. Support containment and strict positivity give the finite positive denominator condition.",
+      "nonvacuity": "A Bell projector and the maximally mixed joint density have identical auxiliary marginals and yield an admissible input pair.",
+      "quantifiers": "The complete ratio set ranges over every positive finite auxiliary dimension and two joint states on the same auxiliary and input qubit.",
+      "scope_and_credit": "Definition Two, Equation Two dot Thirteen, and Remark Two supply the optimization, with local channel action from Equation Three dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular marginals still support the joint state on their tensor-product support. Product input gives zero mutual information.",
+      "clause": "quantum-mutual-information",
+      "conclusion": "The target computes quantum mutual information by Umegaki relative entropy against that product of marginals.",
+      "definitions": "The second relative entropy argument is the tensor product of the two actual reduced states of the joint density.",
+      "dependencies": "Positivity forces the joint state to vanish on the lifted kernels of both marginals, giving automatic finite relative entropy.",
+      "hypotheses": "The joint density and its marginals are positive and have trace one. The product of the marginals supports the joint density.",
+      "nonvacuity": "A Bell density is correlated and gives strictly positive mutual information against its maximally mixed product of marginals.",
+      "quantifiers": "The same construction applies to every joint density on the auxiliary and qubit, at the input and at the output.",
+      "scope_and_credit": "Equation Three dot Three supplies this definition for quantum systems, with the trace-log convention in Equation Three dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trivial auxiliaries and product states give zero denominators and do not contribute ratios. Zero output mutual information is admissible.",
+      "clause": "mutual-information-coefficient",
+      "conclusion": "The supremum ranges over the output over input mutual information ratios for fully quantum auxiliaries.",
+      "definitions": "The numerator is the quantum mutual information of the depolarized joint state, with its output qubit marginal.",
+      "dependencies": "Applying the channel to the product of the two input marginals gives the product of the output marginals. Data processing bounds each ratio by one.",
+      "hypotheses": "The input density must give positive mutual information. The product of its own marginal supports ensures this denominator is finite.",
+      "nonvacuity": "An entangled Bell input on a two-dimensional auxiliary and the qubit is admissible by strict positivity of its input mutual information.",
+      "quantifiers": "For every positive finite dimension of C, a single density on C and the input qubit can supply a ratio.",
+      "scope_and_credit": "Equation Three dot Six in Definition Six gives the fully quantum coefficient with the denominator rule of Remark Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A feasible set with only zero-valued ratios also gives coefficient zero. The insertion handles an empty feasible set directly.",
+      "clause": "empty-optimization",
+      "conclusion": "Inserting zero preserves a nonempty supremum and gives zero for an empty feasible set.",
+      "definitions": "The target inserts zero into the set of ratios before taking each real supremum.",
+      "dependencies": "The supremum argument uses boundedness from data processing and nonnegativity of the real Umegaki entropy.",
+      "hypotheses": "Every admitted ratio has a positive denominator and lies between zero and one by nonnegativity and data processing.",
+      "nonvacuity": "Both sets admit a ratio for the fixed channel, using a Bell input and, for the complete set, the maximally mixed comparison state.",
+      "quantifiers": "The value convention applies separately to each of the two ratio sets.",
+      "scope_and_credit": "The authors explicitly give the value for an empty optimization in Remark Two on printed page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality remains a possible disproof of the conjecture. Reported lower bounds against the unassisted baseline leave the right comparison open.",
+      "clause": "strict-conjecture",
+      "conclusion": "Strict less-than is the positive proposition proposed by the authors, with equality corresponding to its negation under the known weak ordering.",
+      "definitions": "The left term in Lean is the fully quantum mutual information coefficient. The right term is the complete Umegaki contraction coefficient.",
+      "dependencies": "Lemma Four proves the weak inequality for every channel. Strictness for this fixed channel is the additional claim.",
+      "hypotheses": "Each supremum uses its own admissibility conditions and the paper’s zero convention.",
+      "nonvacuity": "The preceding ratio definitions have admissible witnesses, so the conjecture compares genuine optimization values.",
+      "quantifiers": "The proposition compares two optimized values for one fixed channel, with all finite auxiliary dimensions allowed independently.",
+      "scope_and_credit": "The authors give a separate positive conjecture after Equation Three dot Sixty-Five and mark the right comparison in Equation Three dot Sixty-Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a270d6d16ff12fe273ad0c8db1409a2d762b3a5d4aba5253457bdf6b4a3c7575",
+  "repository": "lean4human/L4H-20261211-205153-0C12-QubitDepolarizingContractionGap",
+  "reviewer_operation": "site-review-yW9fDA7rib00FPMVMPgdt2xLp7cX55Ws9pd4-yaf8ZI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript expresses the right-hand strict conjecture stated by all four authors on printed page twenty for the qubit depolarizing channel at noise one half. All parts of the named comparison are present, including the local channel action, finite quantum density-state domains, both admissible ratio optimizations, the support-aware Umegaki formula, mutual information, the empty-set convention, and the direction of strict comparison. Definition Two, Remark Two, Equations Three dot One through Three dot Three, and Definition Six fix the terms. The adjacent comparison with the conditional coefficient concerns a separate original question.",
+  "source_digest": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9",
+  "target_id": "proposition"
+}

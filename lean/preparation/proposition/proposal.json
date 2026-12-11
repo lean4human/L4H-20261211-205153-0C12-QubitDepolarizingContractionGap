@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be qubits, and let $\\mathcal D_{1/2}$ be the channel that sends each density matrix $\\tau$ on $A$ to $\\tfrac12\\tau+\\tfrac12(I_2/2)$ on $B$, where $I_2$ is the qubit identity.",
+      "id": "qubit-channel",
+      "lean_fragment": "  let depolarized {n : Type} (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix (n × Fin 2) (n × Fin 2) ℂ :=\n    (1 / 2 : ℂ) • ρ +\n      (1 / 2 : ℂ) • productWithQubit (auxiliaryMarginal ρ) ((1 / 2 : ℂ) • qubitIdentity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an auxiliary system $X$, write $\\omega'_{XB}=(\\mathrm{id}_X\\otimes\\mathcal D_{1/2})(\\omega_{XA})$. Subscripts on states denote reduced states.",
+      "id": "local-amplification",
+      "lean_fragment": "  let auxiliaryMarginal {n : Type} (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix n n ℂ :=\n    fun i j => ∑ a : Fin 2, ρ (i, a) (j, a)\n  let qubitMarginal {n : Type} [Fintype n] (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix (Fin 2) (Fin 2) ℂ :=\n    fun a b => ∑ i : n, ρ (i, a) (i, b)\n  let productWithQubit {n : Type} (X : Matrix n n ℂ) (Y : Matrix (Fin 2) (Fin 2) ℂ) :\n      Matrix (n × Fin 2) (n × Fin 2) ℂ :=\n    fun i j => X i.1 j.1 * Y i.2 j.2\n  let depolarized {n : Type} (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix (n × Fin 2) (n × Fin 2) ℂ :=\n    (1 / 2 : ℂ) • ρ +\n      (1 / 2 : ℂ) • productWithQubit (auxiliaryMarginal ρ) ((1 / 2 : ℂ) • qubitIdentity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of $R$ and $C$ ranges independently over all finite-dimensional quantum systems, with no bound on the dimension. All optimized states are density matrices on the indicated joint systems.",
+      "id": "finite-quantum-densities",
+      "lean_fragment": "  let jointMatrix (dimension : ℕ) :=\n    Matrix (Fin (dimension + 1) × Fin 2) (Fin (dimension + 1) × Fin 2) ℂ\n  let isDensity {n : Type} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n    ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\operatorname{supp}\\rho\\subseteq\\operatorname{supp}\\sigma$, the relative entropy is $D(\\rho\\Vert\\sigma)=\\operatorname{Tr}[\\rho(\\log\\rho-\\log\\sigma)]$, with the trace evaluated on the finite support branch. Otherwise $D(\\rho\\Vert\\sigma)=+\\infty$.",
+      "id": "umegaki-entropy",
+      "lean_fragment": "  let supportContained {n : Type} [Fintype n] (ρ σ : Matrix n n ℂ) : Prop :=\n    ∀ v : n → ℂ, Matrix.mulVec σ v = 0 → Matrix.mulVec ρ v = 0\n  let finiteRelativeEntropy {n : Type} [Fintype n] [DecidableEq n]\n      (ρ σ : Matrix n n ℂ) : ℝ :=\n    let X := CStarMatrix.ofMatrix ρ\n    let Y := CStarMatrix.ofMatrix σ\n    (Matrix.trace (X * (CFC.log X - CFC.log Y))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Using Umegaki relative entropy $D$, define the complete relative entropy contraction coefficient by\n$$\n\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})=\n\\sup_{\\substack{R,\\,\\rho_{RA},\\,\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\;0<D(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{D(\\rho'_{RB}\\Vert\\sigma'_{RB})}{D(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$",
+      "id": "complete-coefficient",
+      "lean_fragment": "  let completeRatios : Set ℝ :=\n    {ratio | ∃ (dimension : ℕ) (ρ σ : jointMatrix dimension),\n      isDensity ρ ∧ isDensity σ ∧ auxiliaryMarginal ρ = auxiliaryMarginal σ ∧\n      supportContained ρ σ ∧ 0 < finiteRelativeEntropy ρ σ ∧\n      ratio = finiteRelativeEntropy (depolarized ρ) (depolarized σ) /\n        finiteRelativeEntropy ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For quantum mutual information $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$",
+      "id": "quantum-mutual-information",
+      "lean_fragment": "  let mutualInformation {n : Type} [Fintype n] [DecidableEq n]\n      (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) : ℝ :=\n    finiteRelativeEntropy ρ (productWithQubit (auxiliaryMarginal ρ) (qubitMarginal ρ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For quantum mutual information $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$, define\n$$\n\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})=\n\\sup_{\\substack{C,\\,\\rho_{CA}\\\\0<I(C:A)_\\rho<\\infty}}\n\\frac{I(C:B)_{\\rho'}}{I(C:A)_\\rho}.\n$$",
+      "id": "mutual-information-coefficient",
+      "lean_fragment": "  let mutualInformationRatios : Set ℝ :=\n    {ratio | ∃ (dimension : ℕ) (ρ : jointMatrix dimension),\n      isDensity ρ ∧ 0 < mutualInformation ρ ∧\n      ratio = mutualInformation (depolarized ρ) / mutualInformation ρ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any empty ratio optimization has value zero.",
+      "id": "empty-optimization",
+      "lean_fragment": "sSup (insert 0 mutualInformationRatios) < sSup (insert 0 completeRatios)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})<\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})$?",
+      "id": "strict-conjecture",
+      "lean_fragment": "sSup (insert 0 mutualInformationRatios) < sSup (insert 0 completeRatios)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe09d12e97770158b7262cc724657dc2b0fdec82",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the qubit channel and represents the two coefficient suprema with separate quantification over arbitrary finite quantum auxiliaries. It encodes the authors’ strict inequality as a proposition open to proof or disproof.",
+      "credit": "Christoph Hirche, Ian George, Theshani Nuradha, and Mark M. Wilde state the conjecture on printed page twenty of their first preprint version. They prove the general weak ordering in Lemma Four and report numerical lower bounds at noise one half.",
+      "motivation": "The paper proves a weak ordering for every channel. For qubit depolarization at noise one half, the authors ask whether unrestricted optimization over two joint states with the same auxiliary marginal gives a strictly stronger contraction coefficient than optimization over the mutual information of a single joint state.",
+      "statement": "Let $A$ and $B$ be qubits, and let $\\mathcal D_{1/2}$ be the channel that sends each density matrix $\\tau$ on $A$ to $\\tfrac12\\tau+\\tfrac12(I_2/2)$ on $B$, where $I_2$ is the qubit identity. For an auxiliary system $X$, write $\\omega'_{XB}=(\\mathrm{id}_X\\otimes\\mathcal D_{1/2})(\\omega_{XA})$. Subscripts on states denote reduced states.\n\nUsing Umegaki relative entropy $D$, define the complete relative entropy contraction coefficient by\n$$\n\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})=\n\\sup_{\\substack{R,\\,\\rho_{RA},\\,\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\;0<D(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{D(\\rho'_{RB}\\Vert\\sigma'_{RB})}{D(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\nFor quantum mutual information $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$, define\n$$\n\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})=\n\\sup_{\\substack{C,\\,\\rho_{CA}\\\\0<I(C:A)_\\rho<\\infty}}\n\\frac{I(C:B)_{\\rho'}}{I(C:A)_\\rho}.\n$$\n\nIs $\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})<\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})$?",
+      "title": "Complete versus mutual information contraction for qubit depolarization at noise one half"
+    },
+    "zh": {
+      "contribution": "该形式化固定量子比特信道，分别对任意有限维量子辅助系统取两类比值的上确界，并将作者猜想的严格不等式登记为可证明或否证的命题。",
+      "credit": "Christoph Hirche、Ian George、Theshani Nuradha 和 Mark M. Wilde 在预印本第一版印刷页码第二十页提出该猜想。四位作者在引理四证明一般的非严格次序，并报告退极化概率为二分之一时的数值下界。",
+      "motivation": "论文对任意信道证明了两个收缩系数之间的非严格次序。对退极化概率为二分之一的量子比特信道，作者问在辅助边缘态相同的两个联合态上优化，能否得到严格大于单个联合态互信息优化所得的系数。",
+      "statement": "设 $A$ 和 $B$ 都是量子比特系统。信道 $\\mathcal D_{1/2}$ 将 $A$ 上的每个密度矩阵 $\\tau$ 映为 $B$ 上的 $\\tfrac12\\tau+\\tfrac12(I_2/2)$，其中 $I_2$ 是量子比特上的恒等矩阵。对辅助系统 $X$，记 $\\omega'_{XB}=(\\mathrm{id}_X\\otimes\\mathcal D_{1/2})(\\omega_{XA})$。态的下标表示相应的约化态。\n\n用乌梅垣相对熵 $D$ 定义完全相对熵收缩系数\n$$\n\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})=\n\\sup_{\\substack{R,\\,\\rho_{RA},\\,\\sigma_{RA}\\\\\n\\rho_R=\\sigma_R,\\;0<D(\\rho_{RA}\\Vert\\sigma_{RA})<\\infty}}\n\\frac{D(\\rho'_{RB}\\Vert\\sigma'_{RB})}{D(\\rho_{RA}\\Vert\\sigma_{RA})}.\n$$\n对量子互信息 $I(X:Y)_\\omega=D(\\omega_{XY}\\Vert\\omega_X\\otimes\\omega_Y)$，定义\n$$\n\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})=\n\\sup_{\\substack{C,\\,\\rho_{CA}\\\\0<I(C:A)_\\rho<\\infty}}\n\\frac{I(C:B)_{\\rho'}}{I(C:A)_\\rho}.\n$$\n\n是否有 $\\eta_{\\mathrm{MI}}(\\mathcal D_{1/2})<\\eta_D^{\\mathrm c}(\\mathcal D_{1/2})$？",
+      "title": "退极化概率为二分之一时量子比特信道的完全收缩与互信息收缩"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205153-0C12-QubitDepolarizingContractionGap",
+  "review_scope": {
+    "boundary_cases": "The kernel test implements finite input relative entropy and the channel preserves support inclusion. For mutual information the joint support lies in the product of marginal supports. Inserting zero gives the specified empty value and preserves nonempty suprema of nonnegative ratios.",
+    "correspondence": {
+      "conclusion": "The mutual information supremum is strictly smaller than the complete relative entropy supremum for qubit depolarization at noise one half.",
+      "correspondence": "The two sets of real ratios use the paper’s admissibility conditions and output over input convention. The final strict order places the mutual information supremum first.",
+      "definitions": "Definition Two gives the complete coefficient. Definition Six gives the fully quantum mutual information coefficient. The two entropy definitions and the one-sided channel action appear on printed page thirteen.",
+      "hypotheses": "Both optimizations range over arbitrary finite quantum auxiliaries and density states. The complete coefficient requires equal auxiliary marginals and the two ratios use positive finite input denominators.",
+      "reviewer": "site-review-yW9fDA7rib00FPMVMPgdt2xLp7cX55Ws9pd4-yaf8ZI",
+      "scope": "This is the expressly conjectured right comparison for the channel used in the adjacent examples at noise one half. The left comparison with the conditional coefficient is a separate proposition.",
+      "source_statement": "Printed page twenty identifies the half-depolarizing example and explicitly conjectures the strict comparison on the right side of Equation Three dot Sixty-Six."
+    },
+    "dependencies": "The statement uses finite matrix functional calculus, trace and partial trace. Entropy nonnegativity and data processing justify using bounded real ratio suprema.",
+    "domains": "Joint states are complex positive semidefinite matrices of trace one. Indexing by one plus a natural represents every positive finite auxiliary dimension, independently in each optimization.",
+    "nonvacuity": "A Bell state has positive mutual information and positive finite relative entropy against the maximally mixed joint state. This pair has equal auxiliary marginals, so both optimizations admit a ratio.",
+    "preparer": "site-publication-fe09d12e97770158b7262cc724657dc2b0fdec82",
+    "reviewer": "site-review-yW9fDA7rib00FPMVMPgdt2xLp7cX55Ws9pd4-yaf8ZI",
+    "source_sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9",
+    "target_digest": "1ae492986a11a1a94e6d37686529bcc09b5e827f3f765c64d96fc54080e65d60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Ian George",
+      "Theshani Nuradha",
+      "Mark M. Wilde"
+    ],
+    "locator": "Section Three, subsection Three, printed page twenty, the conjecture following Equation Three dot Sixty-Five and the right-hand comparison of Equation Three dot Sixty-Six.",
+    "path": "README.md",
+    "prior_credit": "Hirche, George, Nuradha, and Wilde prove the general weak inequality in Lemma Four and conjecture strictness for the qubit depolarizing example. Section Three, subsection Three reports numerical lower bounds for the two coefficients at noise one half.",
+    "revision": "fe09d12e97770158b7262cc724657dc2b0fdec82",
+    "sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9"
+  },
+  "source_digest": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9",
+  "sources": {
+    "README.md": {
+      "sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let qubitIdentity : Matrix (Fin 2) (Fin 2) ℂ := 1\n  let jointMatrix (dimension : ℕ) :=\n    Matrix (Fin (dimension + 1) × Fin 2) (Fin (dimension + 1) × Fin 2) ℂ\n  let isDensity {n : Type} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n    ρ.PosSemidef ∧ Matrix.trace ρ = 1\n  let auxiliaryMarginal {n : Type} (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix n n ℂ :=\n    fun i j => ∑ a : Fin 2, ρ (i, a) (j, a)\n  let qubitMarginal {n : Type} [Fintype n] (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix (Fin 2) (Fin 2) ℂ :=\n    fun a b => ∑ i : n, ρ (i, a) (i, b)\n  let productWithQubit {n : Type} (X : Matrix n n ℂ) (Y : Matrix (Fin 2) (Fin 2) ℂ) :\n      Matrix (n × Fin 2) (n × Fin 2) ℂ :=\n    fun i j => X i.1 j.1 * Y i.2 j.2\n  let depolarized {n : Type} (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) :\n      Matrix (n × Fin 2) (n × Fin 2) ℂ :=\n    (1 / 2 : ℂ) • ρ +\n      (1 / 2 : ℂ) • productWithQubit (auxiliaryMarginal ρ) ((1 / 2 : ℂ) • qubitIdentity)\n  let supportContained {n : Type} [Fintype n] (ρ σ : Matrix n n ℂ) : Prop :=\n    ∀ v : n → ℂ, Matrix.mulVec σ v = 0 → Matrix.mulVec ρ v = 0\n  let finiteRelativeEntropy {n : Type} [Fintype n] [DecidableEq n]\n      (ρ σ : Matrix n n ℂ) : ℝ :=\n    let X := CStarMatrix.ofMatrix ρ\n    let Y := CStarMatrix.ofMatrix σ\n    (Matrix.trace (X * (CFC.log X - CFC.log Y))).re\n  let mutualInformation {n : Type} [Fintype n] [DecidableEq n]\n      (ρ : Matrix (n × Fin 2) (n × Fin 2) ℂ) : ℝ :=\n    finiteRelativeEntropy ρ (productWithQubit (auxiliaryMarginal ρ) (qubitMarginal ρ))\n  let completeRatios : Set ℝ :=\n    {ratio | ∃ (dimension : ℕ) (ρ σ : jointMatrix dimension),\n      isDensity ρ ∧ isDensity σ ∧ auxiliaryMarginal ρ = auxiliaryMarginal σ ∧\n      supportContained ρ σ ∧ 0 < finiteRelativeEntropy ρ σ ∧\n      ratio = finiteRelativeEntropy (depolarized ρ) (depolarized σ) /\n        finiteRelativeEntropy ρ σ}\n  let mutualInformationRatios : Set ℝ :=\n    {ratio | ∃ (dimension : ℕ) (ρ : jointMatrix dimension),\n      isDensity ρ ∧ 0 < mutualInformation ρ ∧\n      ratio = mutualInformation (depolarized ρ) / mutualInformation ρ}\n  sSup (insert 0 mutualInformationRatios) < sSup (insert 0 completeRatios)\n",
+    "state": "preparing",
+    "target_digest": "1ae492986a11a1a94e6d37686529bcc09b5e827f3f765c64d96fc54080e65d60"
+  },
+  "target_id": "proposition"
+}

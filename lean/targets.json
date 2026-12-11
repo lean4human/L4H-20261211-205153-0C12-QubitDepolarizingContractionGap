@@ -24,6 +24,30 @@
           "value": "本题问，对这个信道，在辅助边缘态相同的两个联合态上取优化，是否能得到严格大于对单个联合态的互信息取优化所得的收缩系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The kernel test implements finite input relative entropy and the channel preserves support inclusion. For mutual information the joint support lies in the product of marginal supports. Inserting zero gives the specified empty value and preserves nonempty suprema of nonnegative ratios.",
+        "correspondence": {
+          "conclusion": "The mutual information supremum is strictly smaller than the complete relative entropy supremum for qubit depolarization at noise one half.",
+          "correspondence": "The two sets of real ratios use the paper’s admissibility conditions and output over input convention. The final strict order places the mutual information supremum first.",
+          "definitions": "Definition Two gives the complete coefficient. Definition Six gives the fully quantum mutual information coefficient. The two entropy definitions and the one-sided channel action appear on printed page thirteen.",
+          "hypotheses": "Both optimizations range over arbitrary finite quantum auxiliaries and density states. The complete coefficient requires equal auxiliary marginals and the two ratios use positive finite input denominators.",
+          "reviewer": "site-review-yW9fDA7rib00FPMVMPgdt2xLp7cX55Ws9pd4-yaf8ZI",
+          "scope": "This is the expressly conjectured right comparison for the channel used in the adjacent examples at noise one half. The left comparison with the conditional coefficient is a separate proposition.",
+          "source_statement": "Printed page twenty identifies the half-depolarizing example and explicitly conjectures the strict comparison on the right side of Equation Three dot Sixty-Six."
+        },
+        "dependencies": "The statement uses finite matrix functional calculus, trace and partial trace. Entropy nonnegativity and data processing justify using bounded real ratio suprema.",
+        "domains": "Joint states are complex positive semidefinite matrices of trace one. Indexing by one plus a natural represents every positive finite auxiliary dimension, independently in each optimization.",
+        "evidence": {
+          "audit_sha256": "22130e2d01c8f52c6ffa36ffd8e7c62fe73044e80791746c6ef6d6d161948f30",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a270d6d16ff12fe273ad0c8db1409a2d762b3a5d4aba5253457bdf6b4a3c7575"
+        },
+        "nonvacuity": "A Bell state has positive mutual information and positive finite relative entropy against the maximally mixed joint state. This pair has equal auxiliary marginals, so both optimizations admit a ratio.",
+        "preparer": "site-publication-fe09d12e97770158b7262cc724657dc2b0fdec82",
+        "reviewer": "site-review-yW9fDA7rib00FPMVMPgdt2xLp7cX55Ws9pd4-yaf8ZI",
+        "source_sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9",
+        "target_digest": "1ae492986a11a1a94e6d37686529bcc09b5e827f3f765c64d96fc54080e65d60"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -37,7 +61,7 @@
         "revision": "fe09d12e97770158b7262cc724657dc2b0fdec82",
         "sha256": "0d894b64215ce44cc7046af19f93237a1684c1e9db8b50e80ff43c40254e27d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ae492986a11a1a94e6d37686529bcc09b5e827f3f765c64d96fc54080e65d60"
     }
   }
